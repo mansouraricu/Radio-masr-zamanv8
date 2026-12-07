@@ -6,24 +6,24 @@
     <title>راديو مصر زمان - إعداد د. ابراهيم السعيد</title>
     <style>
         :root {
-            --wood-dark: #26140c;
-            --wood-light: #472816;
+            --wood-dark: #2c1810;
+            --wood-light: #4a2c18;
             --gold: #d4af37;
-            --gold-bright: #f5d365;
-            --cream: #f5edd6;
-            --screen-bg: #131f15;
-            --screen-text: #4ef527;
+            --gold-bright: #f3d060;
+            --cream: #f4ebd0;
+            --screen-bg: #1a241b;
+            --screen-text: #4af626;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: radial-gradient(circle at center, #382315 0%, #120a06 100%);
+            font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: radial-gradient(circle at center, #3b2618 0%, #140c07 100%);
             color: var(--cream);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 12px;
+            padding: 15px;
         }
         .top-bar {
             width: 100%;
@@ -31,97 +31,110 @@
             background: #111;
             border: 2px solid var(--gold);
             border-radius: 10px;
-            padding: 10px 18px;
+            padding: 10px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            font-size: 1rem;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.6);
         }
-        .clock-box { color: var(--gold-bright); font-weight: bold; font-size: 1.15rem; }
-        .date-box { color: #e6dec8; font-size: 0.95rem; }
+        .clock-box {
+            color: var(--gold-bright);
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+        .date-box { color: #e0d8c3; }
         .radio-chassis {
             width: 100%;
             max-width: 900px;
             background: linear-gradient(145deg, var(--wood-light), var(--wood-dark));
-            border: 5px solid #1a0d07;
-            border-radius: 22px;
-            padding: 20px;
-            box-shadow: 0 18px 45px rgba(0,0,0,0.85);
+            border: 6px solid #1e100a;
+            border-radius: 25px;
+            padding: 22px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.85), inset 0 0 20px rgba(0,0,0,0.7);
         }
         .header {
             text-align: center;
             border-bottom: 2px dashed var(--gold);
-            padding-bottom: 14px;
+            padding-bottom: 15px;
             margin-bottom: 18px;
         }
         .header h1 {
-            font-size: 2.4rem;
+            font-size: 2.5rem;
             color: var(--gold-bright);
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-            margin-bottom: 4px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+            margin-bottom: 5px;
         }
-        .header .slogan { font-size: 1.1rem; color: var(--cream); font-weight: bold; margin-bottom: 8px; }
+        .header .slogan {
+            font-size: 1.15rem;
+            color: var(--cream);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
         .header .credit {
             display: inline-block;
-            background: rgba(212, 175, 55, 0.18);
+            background: rgba(212, 175, 55, 0.15);
             border: 1px solid var(--gold);
             padding: 4px 16px;
             border-radius: 20px;
             font-size: 0.9rem;
             color: var(--gold-bright);
         }
-        .start-banner { text-align: center; margin-bottom: 18px; }
-        .btn-start {
-            background: linear-gradient(180deg, #e52d27 0%, #b31217 100%);
-            color: #fff;
-            border: 2px solid var(--gold-bright);
-            padding: 13px 28px;
-            font-size: 1.15rem;
-            font-weight: bold;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 5px 18px rgba(229, 45, 39, 0.5);
-            width: 100%;
-            max-width: 420px;
-        }
         .settings-panel {
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(0, 0, 0, 0.35);
             border: 1px solid rgba(212, 175, 55, 0.4);
-            border-radius: 14px;
-            padding: 15px;
+            border-radius: 15px;
+            padding: 16px;
             margin-bottom: 18px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
         }
-        .control-group { display: flex; flex-direction: column; gap: 6px; }
-        .control-group label { font-size: 0.88rem; color: var(--gold-bright); font-weight: bold; }
-        select, .toggle-btn {
-            padding: 9px 11px;
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .control-group label {
+            font-size: 0.9rem;
+            color: var(--gold-bright);
+            font-weight: 700;
+        }
+        select, button {
+            font-family: inherit;
+            padding: 10px 12px;
             border-radius: 8px;
             border: 1px solid var(--gold);
-            background: #1c120c;
+            background: #1f140e;
             color: var(--cream);
-            font-size: 0.92rem;
+            font-size: 0.95rem;
             cursor: pointer;
+            outline: none;
+            transition: all 0.2s ease;
         }
-        .radio-toggle { display: flex; gap: 6px; }
-        .toggle-btn { flex: 1; font-weight: bold; text-align: center; }
-        .toggle-btn.active { background: var(--gold); color: #1a0f0a; }
+        select:disabled { opacity: 0.55; cursor: not-allowed; }
+        .radio-toggle { display: flex; gap: 8px; }
+        .radio-toggle button { flex: 1; font-weight: 700; }
+        .radio-toggle button.active {
+            background: var(--gold);
+            color: #1a0f0a;
+        }
         .display-area {
             display: grid;
             grid-template-columns: 240px 1fr;
             gap: 18px;
-            background: #120b08;
-            border: 3px solid #59371f;
-            border-radius: 14px;
-            padding: 16px;
+            background: #140d09;
+            border: 3px solid #5c3a21;
+            border-radius: 15px;
+            padding: 18px;
             align-items: center;
         }
-        @media (max-width: 720px) { .display-area { grid-template-columns: 1fr; } }
+        @media (max-width: 720px) {
+            .display-area { grid-template-columns: 1fr; }
+        }
         .program-visual {
             width: 100%;
             height: 220px;
@@ -129,84 +142,109 @@
             border: 2px solid var(--gold);
             overflow: hidden;
             position: relative;
-            background: #1a1a1a;
+            background: #1e130c;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-        }
-        .visual-badge {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            background: rgba(0,0,0,0.85);
-            padding: 7px;
             text-align: center;
-            font-size: 0.82rem;
-            color: var(--gold-bright);
-            font-weight: bold;
+            padding: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.7);
         }
+        .visual-icon { font-size: 4rem; margin-bottom: 10px; }
+        .visual-title { font-size: 1.2rem; font-weight: 800; color: var(--gold-bright); margin-bottom: 4px; }
+        .visual-sub { font-size: 0.85rem; color: #d6cbb5; }
         .broadcast-info { display: flex; flex-direction: column; gap: 10px; }
         .live-indicator {
             display: inline-flex;
             align-items: center;
             gap: 8px;
             background: rgba(178, 34, 34, 0.25);
-            border: 1px solid #ff5252;
-            color: #ff7b7b;
+            border: 1px solid #ff4d4d;
+            color: #ff6b6b;
             padding: 4px 12px;
             border-radius: 20px;
             width: fit-content;
             font-size: 0.85rem;
-            font-weight: bold;
+            font-weight: 700;
         }
-        .dot { width: 9px; height: 9px; background: #ff5252; border-radius: 50%; }
-        .program-title { font-size: 1.5rem; color: var(--gold-bright); font-weight: bold; }
-        .program-host { font-size: 1rem; color: #dcd0b8; }
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: #ff4d4d;
+            border-radius: 50%;
+            animation: blink 1.2s infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+        .program-title { font-size: 1.6rem; color: var(--gold-bright); font-weight: 900; }
+        .program-host { font-size: 1rem; color: #d6cbb5; }
         .episode-info {
             background: var(--screen-bg);
             border: 1px solid #3c543e;
             color: var(--screen-text);
-            padding: 10px 12px;
+            padding: 10px 14px;
             border-radius: 8px;
             font-size: 0.9rem;
             line-height: 1.6;
         }
-        .audio-box {
-            background: #1f1712;
-            border: 1px solid var(--gold);
-            border-radius: 10px;
-            padding: 12px;
-        }
-        audio { width: 100%; height: 42px; margin-bottom: 8px; }
-        .action-links {
+        .action-buttons {
             display: flex;
-            gap: 8px;
             flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 4px;
         }
-        .btn-action {
+        .btn-youtube {
             flex: 1;
-            min-width: 150px;
+            min-width: 200px;
+            background: #cc0000;
+            border: 1px solid #ff4d4d;
+            color: #fff;
+            font-weight: 700;
+            padding: 12px 16px;
+            border-radius: 10px;
             text-align: center;
-            padding: 9px 12px;
-            border-radius: 7px;
-            font-size: 0.88rem;
-            font-weight: bold;
             text-decoration: none;
-            cursor: pointer;
-            border: 1px solid var(--gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1rem;
         }
-        .btn-next { background: #2c1e16; color: var(--gold-bright); }
-        .btn-yt { background: #cc0000; color: #fff; border-color: #ff4d4d; }
-        .status-msg { font-size: 0.82rem; color: #f5d365; margin-top: 6px; text-align: center; }
+        .btn-youtube:hover { background: #e60000; }
+        .btn-embed-toggle {
+            background: #2c1e16;
+            border: 1px solid var(--gold);
+            color: var(--gold-bright);
+            font-weight: 700;
+            padding: 12px 14px;
+            border-radius: 10px;
+        }
+        .embed-box {
+            margin-top: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--gold);
+            background: #000;
+            display: none;
+        }
+        .embed-box.open { display: block; }
+        iframe { width: 100%; height: 200px; border: none; display: block; }
         .frequency-dial {
-            margin-top: 16px;
+            margin-top: 18px;
             background: #0d0d0d;
             border: 2px solid #555;
-            border-radius: 8px;
-            padding: 8px 12px;
+            border-radius: 10px;
+            padding: 10px 15px;
             position: relative;
+            overflow: hidden;
         }
-        .dial-numbers { display: flex; justify-content: space-between; color: #aaa; font-size: 0.78rem; }
+        .dial-numbers {
+            display: flex;
+            justify-content: space-between;
+            color: #aaa;
+            font-size: 0.8rem;
+            font-family: monospace;
+        }
         .dial-needle {
             width: 3px;
             height: 100%;
@@ -214,14 +252,22 @@
             position: absolute;
             top: 0;
             left: 48%;
+            box-shadow: 0 0 8px #ff3333;
             transition: left 0.5s ease;
+        }
+        .footer-note {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: #b5a692;
+            line-height: 1.5;
         }
     </style>
 </head>
 <body>
 
     <div class="top-bar">
-        <div class="date-box" id="live-date">التاريخ: ...</div>
+        <div class="date-box" id="live-date">جاري تحميل التاريخ...</div>
         <div class="clock-box" id="live-clock">00:00:00 ص</div>
     </div>
 
@@ -232,16 +278,12 @@
             <div class="credit">إعداد د. ابراهيم السعيد</div>
         </div>
 
-        <div class="start-banner">
-            <button class="btn-start" id="main-play-btn" onclick="startRadioBroadcast()">▶ ابدأ البث الإذاعي الآن</button>
-        </div>
-
         <div class="settings-panel">
             <div class="control-group">
                 <label>١. اختيار الإذاعة:</label>
                 <div class="radio-toggle">
-                    <button type="button" id="btn-general" class="toggle-btn active" onclick="selectStation('general')">البرنامج العام</button>
-                    <button type="button" id="btn-mideast" class="toggle-btn" onclick="selectStation('mideast')">الشرق الأوسط</button>
+                    <button id="btn-general" class="active" onclick="selectStation('general')">البرنامج العام</button>
+                    <button id="btn-mideast" onclick="selectStation('mideast')">الشرق الأوسط</button>
                 </div>
             </div>
 
@@ -257,43 +299,48 @@
             <div class="control-group">
                 <label>٣. نظام البث:</label>
                 <select id="mode-select" onchange="handleModeChange()">
-                    <option value="auto" selected>تشغيل مستمر تلقائي (حسب التوقيت واليوم)</option>
+                    <option value="auto" selected>تشغيل تلقائي (حسب التوقيت واليوم)</option>
                     <option value="manual">اختيار برنامج محدد يدوياً</option>
                 </select>
             </div>
 
             <div class="control-group">
-                <label>٤. قائمة البرامج:</label>
+                <label>٤. قائمة البرامج المتاحة:</label>
                 <select id="program-select" onchange="manualProgramSelect()" disabled></select>
             </div>
         </div>
 
         <div class="display-area">
-            <div class="program-visual">
-                <div id="svg-art-container" style="width:100%; height:100%;"></div>
-                <div class="visual-badge" id="prog-station-badge">إذاعة البرنامج العام - القاهرة</div>
+            <div class="program-visual" id="visual-card">
+                <div class="visual-icon" id="prog-icon">📻</div>
+                <div class="visual-title" id="visual-prog-name">كلمتين وبس</div>
+                <div class="visual-sub" id="prog-station-badge">إذاعة البرنامج العام - القاهرة</div>
             </div>
 
             <div class="broadcast-info">
                 <div class="live-indicator">
                     <span class="dot"></span>
-                    <span id="broadcast-status">في انتظار الضغط على زر ابدأ البث</span>
+                    <span id="broadcast-status">بث تلقائي حسب الساعة وتاريخ اليوم</span>
                 </div>
 
                 <div class="program-title" id="prog-title">كلمتين وبس</div>
                 <div class="program-host" id="prog-host">تقديم: الفنان فؤاد المهندس</div>
 
                 <div class="episode-info" id="episode-display">
-                    جاري ضبط التردد والحلقة المناسبة لتاريخ اليوم...
+                    جاري ضبط الحلقة...
                 </div>
 
-                <div class="audio-box">
-                    <audio id="radio-audio" controls preload="none" onended="playNextTrack()" onerror="handleAudioError()"></audio>
-                    <div class="action-links">
-                        <button type="button" class="btn-action btn-next" onclick="playNextTrack()">⏭️ الحلقة التالية (من ٣١)</button>
-                        <a id="yt-direct-link" class="btn-action btn-yt" href="https://www.youtube.com" target="_blank">📺 استمع على يوتيوب</a>
-                    </div>
-                    <div class="status-msg" id="audio-status">اضغط "ابدأ البث الإذاعي الآن" للاستماع لحلقات الإذاعة المصرية</div>
+                <div class="action-buttons">
+                    <a id="yt-direct-btn" class="btn-youtube" href="#" target="_blank" rel="noopener">
+                        ▶ تشغيل الحلقة على يوتيوب مباشرة
+                    </a>
+                    <button class="btn-embed-toggle" onclick="toggleEmbed()">
+                        📺 المشغل المدمج هنا
+                    </button>
+                </div>
+
+                <div class="embed-box" id="embed-box">
+                    <iframe id="yt-iframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                 </div>
             </div>
         </div>
@@ -304,74 +351,50 @@
                 <span>MW 550</span>
                 <span>774 الشرق الأوسط</span>
                 <span>819 البرنامج العام</span>
-                <span>1100</span>
+                <span>1000</span>
+                <span>1200</span>
                 <span>1600 KHz</span>
             </div>
+        </div>
+
+        <div class="footer-note">
+            تم تحديث كافة الروابط لتعمل عبر يوتيوب مباشرة دون حجب، مع تخصيص الحلقة تلقائياً حسب رقم اليوم في الشهر (من ١ إلى ٣١).
         </div>
     </div>
 
     <script>
-        // توليد 31 رابط MP3 حقيقي من أرشيف الإذاعة المصرية لكل فئة
-        function build31Tracks(baseUrl, prefix, padDigits, ext) {
-            const list = [];
-            for (let i = 1; i <= 31; i++) {
-                let num = padDigits > 0 ? String(i).padStart(padDigits, '0') : String(i);
-                list.push(`${baseUrl}/${prefix}${num}.${ext}`);
-            }
-            return list;
-        }
-
-        // روابط MP3 حقيقية 100% من أرشيف الإذاعة المصرية المفتوح
-        const tracksKalmetein = build31Tracks("https://archive.org/download/Kalmetein_W_Bas", "Kalmetein_", 2, "mp3");
-        const tracksLaughHour = build31Tracks("https://archive.org/download/LaughHour_Radio_Of_Cairo", "Sa3a_Le_Qalbak_", 2, "mp3");
-        const tracksArabianNights = build31Tracks("https://archive.org/download/ArabianNights_Radio_Of_Cairo", "Alf_Leila_", 3, "mp3");
-        const tracksAblaFadila = build31Tracks("https://archive.org/download/26_20210130", "", 0, "mp3");
-        const tracksQuran = build31Tracks("https://server7.mp3quran.net/basit", "", 3, "mp3");
-        const tracksMustafa = build31Tracks("https://server8.mp3quran.net/mustafa", "", 3, "mp3");
-        const tracksZamanFat = [
-            "https://archive.org/download/TasgeelatMenZamanFat/01.mp3",
-            "https://archive.org/download/TasgeelatMenZamanFat/02.mp3",
-            "https://archive.org/download/TasgeelatMenZamanFat/03.mp3",
-            "https://archive.org/download/TasgeelatMenZamanFat/04.mp3",
-            "https://archive.org/download/TasgeelatMenZamanFat/05.mp3",
-            "https://archive.org/download/TasgeelatMenZamanFat/06.mp3",
-            "https://archive.org/download/TasgeelatMenZamanFat/07.mp3",
-            "https://archive.org/download/TasgeelatMenZamanFat/08.mp3",
-            "https://archive.org/download/TasgeelatMenZamanFat/09.mp3",
-            "https://archive.org/download/TasgeelatMenZamanFat/10.mp3"
-        ];
-
         const radioDatabase = {
             general: {
-                name: "إذاعة البرنامج العام من القاهرة",
+                name: "إذاعة البرنامج العام - القاهرة",
                 dialPos: "48%",
                 eras: {
                     "70s": [
-                        { startHour: 5, endHour: 6, title: "قرآن الفجر والابتهالات", host: "الشيخ عبد الباسط عبد الصمد", icon: "🕌", color1: "#1b4332", color2: "#081c15", playlist: tracksQuran, ytUrl: "https://www.youtube.com/results?search_query=قرآن+الفجر+الاذاعة+المصرية+عبد+الباسط" },
-                        { startHour: 6, endHour: 8, title: "تمرينات الصباح وطريق السلامة", host: "آيات الحمصاني", icon: "🌅", color1: "#005f73", color2: "#0a9396", playlist: tracksZamanFat, ytUrl: "https://www.youtube.com/results?search_query=ذكريات+الاذاعة+المصرية+الصباح" },
-                        { startHour: 8, endHour: 10, title: "كلمتين وبس", host: "الفنان فؤاد المهندس", icon: "🎙️", color1: "#7f4f24", color2: "#412712", playlist: tracksKalmetein, ytUrl: "https://www.youtube.com/playlist?list=PLf9dSQvwDWn8bH6Mbm-QicumZzfrQVT7H" },
-                        { startHour: 10, endHour: 13, title: "إلى ربات البيوت ولغتنا الجميلة", host: "صفية المهندس وفاروق شوشة", icon: "📻", color1: "#582f0e", color2: "#331c08", playlist: tracksZamanFat, ytUrl: "https://www.youtube.com/results?search_query=الى+ربات+البيوت+صفية+المهندس" },
-                        { startHour: 13, endHour: 16, title: "غنوة وحدوتة وعلى الناصية", host: "أبلة فضيلة وآمال فهمي", icon: "🧸", color1: "#9b2226", color2: "#540b0e", playlist: tracksAblaFadila, ytUrl: "https://www.youtube.com/playlist?list=PL8i4aETzZb1WQjJxu9UJY9Tczgy2ekDEx" },
-                        { startHour: 16, endHour: 20, title: "ساعة لقلبك والمسلسل الإذاعي", host: "فؤاد المهندس وأمين الهنيدي", icon: "🎭", color1: "#3d405b", color2: "#1d1e2c", playlist: tracksLaughHour, ytUrl: "https://www.youtube.com/results?search_query=ساعة+لقلبك+كاملة" },
-                        { startHour: 20, endHour: 24, title: "ألف ليلة وليلة وقال الفيلسوف", host: "زوزو نبيل وسعد الغزاوي", icon: "🌙", color1: "#240046", color2: "#10002b", playlist: tracksArabianNights, ytUrl: "https://www.youtube.com/results?search_query=الف+ليلة+وليلة+زوزو+نبيل+اذاعة" },
-                        { startHour: 0, endHour: 5, title: "قطوف من حدائق الإيمان وسهرات أم كلثوم", host: "كبار مذيعي البرنامج العام", icon: "✨", color1: "#1b4332", color2: "#081c15", playlist: tracksMustafa, ytUrl: "https://www.youtube.com/results?search_query=قطوف+من+حدائق+الايمان+الاذاعة+المصرية" }
+                        { startHour: 5, endHour: 6, icon: "🕌", title: "قرآن الفجر والابتهالات", host: "الشيخ عبد الباسط والنقشبندي", ytQuery: "قران الفجر الشيخ عبد الباسط وابتهالات النقشبندي الاذاعة المصرية", embedQuery: "قران الفجر الشيخ عبد الباسط الاذاعة المصرية" },
+                        { startHour: 6, endHour: 7, icon: "🌅", title: "تمرينات الصباح وطريق السلامة", host: "آيات الحمصاني", ytQuery: "برنامج طريق السلامة ايات الحمصاني الاذاعة المصرية", embedQuery: "طريق السلامة الاذاعة المصرية" },
+                        { startHour: 7, endHour: 9, icon: "🎙️", title: "كلمتين وبس", host: "الفنان فؤاد المهندس", ytQuery: "كلمتين وبس فؤاد المهندس الاذاعة المصرية حلقة", embedQuery: "كلمتين وبس فؤاد المهندس" },
+                        { startHour: 9, endHour: 12, icon: "🏡", title: "إلى ربات البيوت ولغتنا الجميلة", host: "صفية المهندس وفاروق شوشة", ytQuery: "برنامج الى ربات البيوت صفية المهندس الاذاعة المصرية", embedQuery: "الى ربات البيوت صفية المهندس" },
+                        { startHour: 12, endHour: 16, icon: "🧸", title: "غنوة وحدوتة وعلى الناصية", host: "أبلة فضيلة وآمال فهمي", ytQuery: "غنوة وحدوتة ابلة فضيلة حكايات الاذاعة المصرية", embedQuery: "غنوة وحدوتة ابلة فضيلة" },
+                        { startHour: 16, endHour: 20, icon: "🎭", title: "ساعة لقلبك والمسلسل الإذاعي", host: "نجوم الكوميديا والدراما", ytQuery: "برنامج ساعة لقلبك الاذاعة المصرية كامل", embedQuery: "ساعة لقلبك الاذاعة المصرية" },
+                        { startHour: 20, endHour: 24, icon: "📜", title: "قال الفيلسوف وألف ليلة وليلة", host: "سعد الغزاوي وزوزو نبيل", ytQuery: "الف ليلة وليلة زوزو نبيل الاذاعة المصرية حلقة", embedQuery: "الف ليلة وليلة زوزو نبيل" },
+                        { startHour: 0, endHour: 5, icon: "🌙", title: "قطوف من حدائق الإيمان وسهرات أم كلثوم", host: "كبار مذيعي البرنامج العام", ytQuery: "قطوف من حدائق الايمان الاذاعة المصرية", embedQuery: "قطوف من حدائق الايمان الاذاعة" }
                     ],
                     "80s": [
-                        { startHour: 5, endHour: 6, title: "قرآن الفجر وحديث الصباح", host: "الشيخ مصطفى إسماعيل", icon: "🕌", color1: "#1b4332", color2: "#081c15", playlist: tracksMustafa, ytUrl: "https://www.youtube.com/results?search_query=قرآن+الفجر+مصطفى+اسماعيل" },
-                        { startHour: 6, endHour: 8, title: "قطرات الندى وتمرينات الصباح", host: "سلوان محمود", icon: "🌿", color1: "#005f73", color2: "#0a9396", playlist: tracksZamanFat, ytUrl: "https://www.youtube.com/results?search_query=قطرات+الندى+سلوان+محمود" },
-                        { startHour: 8, endHour: 10, title: "كلمتين وبس وهمسة عتاب", host: "فؤاد المهندس ورضا سليمان", icon: "🎙️", color1: "#7f4f24", color2: "#412712", playlist: tracksKalmetein, ytUrl: "https://www.youtube.com/playlist?list=PLf9dSQvwDWn8bH6Mbm-QicumZzfrQVT7H" },
-                        { startHour: 10, endHour: 13, title: "إلى ربات البيوت (عائلة مرزوق أفندي)", host: "صفية المهندس", icon: "🏡", color1: "#582f0e", color2: "#331c08", playlist: tracksZamanFat, ytUrl: "https://www.youtube.com/results?search_query=عائلة+مرزوق+افندي+اذاعة" },
-                        { startHour: 13, endHour: 16, title: "غنوة وحدوتة", host: "أبلة فضيلة (فضيلة توفيق)", icon: "🧸", color1: "#9b2226", color2: "#540b0e", playlist: tracksAblaFadila, ytUrl: "https://www.youtube.com/playlist?list=PL8i4aETzZb1WQjJxu9UJY9Tczgy2ekDEx" },
-                        { startHour: 16, endHour: 20, title: "المسلسل الإذاعي اليومي (٥:١٥ م)", host: "روائع الدراما الإذاعية", icon: "🎭", color1: "#3d405b", color2: "#1d1e2c", playlist: tracksArabianNights, ytUrl: "https://www.youtube.com/results?search_query=مسلسلات+اذاعية+مصرية+نادرة" },
-                        { startHour: 20, endHour: 24, title: "قال الفيلسوف وساعة لقلبك", host: "سعد الغزاوي وسميرة عبد العزيز", icon: "📜", color1: "#240046", color2: "#10002b", playlist: tracksLaughHour, ytUrl: "https://www.youtube.com/results?search_query=قال+الفيلسوف+الاذاعة+المصرية" },
-                        { startHour: 0, endHour: 5, title: "قطوف من حدائق الإيمان", host: "مذيعو البرنامج العام", icon: "✨", color1: "#1b4332", color2: "#081c15", playlist: tracksQuran, ytUrl: "https://www.youtube.com/results?search_query=قطوف+من+حدائق+الايمان" }
+                        { startHour: 5, endHour: 6, icon: "🕌", title: "قرآن الفجر وحديث الصباح", host: "الشيخ مصطفى إسماعيل ونصر الدين طوبار", ytQuery: "قران الفجر الشيخ مصطفى اسماعيل وابتهالات طوبار", embedQuery: "قران الفجر مصطفى اسماعيل" },
+                        { startHour: 6, endHour: 7, icon: "🌿", title: "قطرات الندى وتمرينات الصباح", host: "سلوان محمود", ytQuery: "برنامج قطرات الندى سلوان محمود الاذاعة المصرية", embedQuery: "قطرات الندى سلوان محمود" },
+                        { startHour: 7, endHour: 9, icon: "🎙️", title: "كلمتين وبس وهمسة عتاب", host: "فؤاد المهندس ورضا سليمان", ytQuery: "كلمتين وبس فؤاد المهندس الاذاعة المصرية", embedQuery: "كلمتين وبس فؤاد المهندس" },
+                        { startHour: 9, endHour: 12, icon: "🏡", title: "إلى ربات البيوت (عائلة مرزوق أفندي)", host: "صفية المهندس", ytQuery: "عائلة مرزوق افندي الى ربات البيوت صفية المهندس", embedQuery: "عائلة مرزوق افندي الاذاعة" },
+                        { startHour: 12, endHour: 16, icon: "🧸", title: "غنوة وحدوتة", host: "أبلة فضيلة (فضيلة توفيق)", ytQuery: "ابلة فضيلة غنوة وحدوتة الاذاعة المصرية", embedQuery: "ابلة فضيلة غنوة وحدوتة" },
+                        { startHour: 16, endHour: 20, icon: "🎬", title: "المسلسل الإذاعي اليومي (٥:١٥ م)", host: "روائع دراما البرنامج العام", ytQuery: "مسلسل اذاعي قديم البرنامج العام كامل", embedQuery: "مسلسل اذاعي مصري قديم" },
+                        { startHour: 20, endHour: 24, icon: "📜", title: "قال الفيلسوف والسيرة الهلالية", host: "سعد الغزاوي وسميرة عبد العزيز", ytQuery: "برنامج قال الفيلسوف سميرة عبد العزيز وسعد الغزاوي", embedQuery: "قال الفيلسوف الاذاعة المصرية" },
+                        { startHour: 0, endHour: 5, icon: "🌙", title: "قطوف من حدائق الإيمان", host: "مذيعو البرنامج العام", ytQuery: "قطوف من حدائق الايمان الاذاعة المصرية", embedQuery: "قطوف من حدائق الايمان" }
                     ],
                     "90s": [
-                        { startHour: 5, endHour: 8, title: "قرآن الفجر وقطرات الندى", host: "سلوان محمود", icon: "🕌", color1: "#1b4332", color2: "#081c15", playlist: tracksQuran, ytUrl: "https://www.youtube.com/results?search_query=قطرات+الندى+سلوان+محمود" },
-                        { startHour: 8, endHour: 11, title: "صباح الخير يا مصر وكلمتين وبس", host: "فؤاد المهندس", icon: "🎙️", color1: "#7f4f24", color2: "#412712", playlist: tracksKalmetein, ytUrl: "https://www.youtube.com/playlist?list=PLf9dSQvwDWn8bH6Mbm-QicumZzfrQVT7H" },
-                        { startHour: 11, endHour: 15, title: "غنوة وحدوتة وعلى الناصية", host: "أبلة فضيلة وآمال فهمي", icon: "🧸", color1: "#9b2226", color2: "#540b0e", playlist: tracksAblaFadila, ytUrl: "https://www.youtube.com/playlist?list=PL8i4aETzZb1WQjJxu9UJY9Tczgy2ekDEx" },
-                        { startHour: 15, endHour: 20, title: "المسلسل الإذاعي وساعة لقلبك", host: "نجوم الإذاعة", icon: "🎭", color1: "#3d405b", color2: "#1d1e2c", playlist: tracksLaughHour, ytUrl: "https://www.youtube.com/results?search_query=مسلسلات+اذاعية+مصرية+التسعينات" },
-                        { startHour: 20, endHour: 5, title: "قال الفيلسوف وقطوف من حدائق الإيمان", host: "أسرة البرنامج العام", icon: "🌙", color1: "#240046", color2: "#10002b", playlist: tracksArabianNights, ytUrl: "https://www.youtube.com/results?search_query=قال+الفيلسوف" }
+                        { startHour: 5, endHour: 7, icon: "🕌", title: "قرآن الفجر وقطرات الندى", host: "سلوان محمود", ytQuery: "قطرات الندى سلوان محمود الاذاعة المصرية", embedQuery: "قطرات الندى سلوان محمود" },
+                        { startHour: 7, endHour: 10, icon: "☀️", title: "صباح الخير يا مصر وكلمتين وبس", host: "فؤاد المهندس وأسرة الإذاعة", ytQuery: "كلمتين وبس فؤاد المهندس التسعينات", embedQuery: "كلمتين وبس فؤاد المهندس" },
+                        { startHour: 10, endHour: 14, icon: "🏡", title: "إلى ربات البيوت وغنوة وحدوتة", host: "صفية المهندس وأبلة فضيلة", ytQuery: "ابلة فضيلة حكايات الاذاعة المصرية", embedQuery: "ابلة فضيلة الاذاعة المصرية" },
+                        { startHour: 14, endHour: 19, icon: "🎤", title: "على الناصية والمسلسل الإذاعي", host: "آمال فهمي", ytQuery: "برنامج على الناصية امال فهمي الاذاعة المصرية", embedQuery: "على الناصية امال فهمي" },
+                        { startHour: 19, endHour: 24, icon: "📜", title: "قال الفيلسوف وسهرات المسرح العالمي", host: "سميرة عبد العزيز", ytQuery: "قال الفيلسوف الاذاعة المصرية حلقات", embedQuery: "قال الفيلسوف الاذاعة المصرية" },
+                        { startHour: 0, endHour: 5, icon: "🌙", title: "قطوف من حدائق الإيمان والبث الليلي", host: "أسرة البرنامج العام", ytQuery: "قطوف من حدائق الايمان الاذاعة المصرية", embedQuery: "قطوف من حدائق الايمان" }
                     ]
                 }
             },
@@ -380,21 +403,26 @@
                 dialPos: "32%",
                 eras: {
                     "70s": [
-                        { startHour: 6, endHour: 9, title: "فانتستيكا وتسالي", host: "طنط سناء وعمو حسن وإيناس جوهر", icon: "☀️", color1: "#ca6702", color2: "#9b2226", playlist: tracksZamanFat, ytUrl: "https://www.youtube.com/results?search_query=تسالي+ايناس+جوهر" },
-                        { startHour: 9, endHour: 15, title: "شبيك لبيك وللصغار فقط", host: "عمو حسن (حسن شمس)", icon: "🎈", color1: "#005f73", color2: "#0a9396", playlist: tracksAblaFadila, ytUrl: "https://www.youtube.com/results?search_query=للصغار+فقط+عمو+حسن" },
-                        { startHour: 15, endHour: 20, title: "مسلسل الشرق الأوسط الكوميدي", host: "سمير غانم وعبد المنعم مدبولي", icon: "😂", color1: "#6a040f", color2: "#370617", playlist: tracksLaughHour, ytUrl: "https://www.youtube.com/results?search_query=مسلسل+اذاعة+الشرق+الاوسط+كوميدي" },
-                        { startHour: 20, endHour: 6, title: "زيارة لمكتبة فلان وشعر وموسيقى", host: "نادية صالح وحكمت الشربيني", icon: "📚", color1: "#3c096c", color2: "#10002b", playlist: tracksArabianNights, ytUrl: "https://www.youtube.com/results?search_query=زيارة+لمكتبة+فلان+نادية+صالح" }
+                        { startHour: 6, endHour: 8, icon: "🌞", title: "بصبح عليك وفانتستيكا", host: "طنط سناء وعمو حسن", ytQuery: "برنامج فانتستيكا سناء منصور وعمو حسن اذاعة الشرق الاوسط", embedQuery: "فانتستيكا اذاعة الشرق الاوسط" },
+                        { startHour: 8, endHour: 12, icon: "🎲", title: "تسالي وشبيك لبيك", host: "إيناس جوهر", ytQuery: "برنامج تسالي ايناس جوهر اذاعة الشرق الاوسط", embedQuery: "تسالي ايناس جوهر" },
+                        { startHour: 12, endHour: 16, icon: "🎈", title: "للصغار فقط", host: "عمو حسن (حسن شمس)", ytQuery: "برنامج للصغار فقط عمو حسن اذاعة الشرق الاوسط", embedQuery: "للصغار فقط عمو حسن" },
+                        { startHour: 16, endHour: 20, icon: "😂", title: "مسلسل الشرق الأوسط الكوميدي", host: "سمير غانم وعبد المنعم مدبولي", ytQuery: "مسلسل اذاعة الشرق الاوسط سمير غانم كامل", embedQuery: "مسلسل اذاعة الشرق الاوسط" },
+                        { startHour: 20, endHour: 24, icon: "📚", title: "زيارة لمكتبة فلان وشعر وموسيقى", host: "نادية صالح وحكمت الشربيني", ytQuery: "زيارة لمكتبة فلان نادية صالح اذاعة الشرق الاوسط", embedQuery: "زيارة لمكتبة فلان نادية صالح" },
+                        { startHour: 0, endHour: 6, icon: "🎶", title: "سهرة الشرق الأوسط الغنائية", host: "جلال علام", ytQuery: "تترات وذكريات اذاعة الشرق الاوسط زمان", embedQuery: "ذكريات اذاعة الشرق الاوسط" }
                     ],
                     "80s": [
-                        { startHour: 6, endHour: 10, title: "أبواب السماء وفانتستيكا وتسالي", host: "إيناس جوهر وعمو حسن", icon: "☀️", color1: "#ca6702", color2: "#9b2226", playlist: tracksZamanFat, ytUrl: "https://www.youtube.com/results?search_query=برنامج+تسالي+ايناس+جوهر" },
-                        { startHour: 10, endHour: 16, title: "شبيك لبيك وللصغار فقط", host: "عمو حسن وأسرة الشرق الأوسط", icon: "🎈", color1: "#005f73", color2: "#0a9396", playlist: tracksAblaFadila, ytUrl: "https://www.youtube.com/results?search_query=فانتستيكا+اذاعة+الشرق+الاوسط" },
-                        { startHour: 16, endHour: 20, title: "مسلسل الشرق الأوسط وفوازير رمضان", host: "سمير غانم وإسعاد يونس", icon: "😂", color1: "#6a040f", color2: "#370617", playlist: tracksLaughHour, ytUrl: "https://www.youtube.com/results?search_query=مسلسلات+اذاعة+الشرق+الاوسط+الثمانينات" },
-                        { startHour: 20, endHour: 6, title: "زيارة لمكتبة فلان وشعر وموسيقى", host: "نادية صالح وحكمت الشربيني", icon: "📚", color1: "#3c096c", color2: "#10002b", playlist: tracksArabianNights, ytUrl: "https://www.youtube.com/results?search_query=شعر+وموسيقى+حكمت+الشربيني" }
+                        { startHour: 6, endHour: 7, icon: "🤲", title: "بصبح عليك وأبواب السماء", host: "تتر محمد ثروت - الشرق الأوسط", ytQuery: "برنامج ابواب السماء محمد ثروت اذاعة الشرق الاوسط", embedQuery: "ابواب السماء اذاعة الشرق الاوسط" },
+                        { startHour: 7, endHour: 10, icon: "🎲", title: "فانتستيكا وتسالي", host: "سناء منصور وعمو حسن وإيناس جوهر", ytQuery: "برنامج تسالي ايناس جوهر غمض عينيك اذاعة الشرق الاوسط", embedQuery: "تسالي ايناس جوهر" },
+                        { startHour: 10, endHour: 15, icon: "📻", title: "شبيك لبيك ومواقف وطرائف", host: "مذيعو الشرق الأوسط", ytQuery: "ذكريات وبرامج اذاعة الشرق الاوسط في الثمانينات", embedQuery: "اذاعة الشرق الاوسط الثمانينات" },
+                        { startHour: 15, endHour: 18, icon: "🎈", title: "للصغار فقط ومسلسل الشرق الأوسط", host: "عمو حسن ونجوم الكوميديا", ytQuery: "للصغار فقط عمو حسن اذاعة الشرق الاوسط", embedQuery: "للصغار فقط عمو حسن" },
+                        { startHour: 18, endHour: 22, icon: "📚", title: "زيارة لمكتبة فلان والعالم على الهوا", host: "نادية صالح", ytQuery: "برنامج زيارة لمكتبة فلان نادية صالح كامل", embedQuery: "زيارة لمكتبة فلان نادية صالح" },
+                        { startHour: 22, endHour: 6, icon: "🎻", title: "شعر وموسيقى والسهرات المفتوحة", host: "حكمت الشربيني وجلال علام", ytQuery: "شعر وموسيقى حكمت الشربيني اذاعة الشرق الاوسط", embedQuery: "شعر وموسيقى حكمت الشربيني" }
                     ],
                     "90s": [
-                        { startHour: 6, endHour: 11, title: "تسالي واليوم المفتوح", host: "إيناس جوهر", icon: "🎧", color1: "#ca6702", color2: "#9b2226", playlist: tracksZamanFat, ytUrl: "https://www.youtube.com/results?search_query=اذاعة+الشرق+الاوسط+التسعينات" },
-                        { startHour: 11, endHour: 18, title: "عالهوا سوا ومسلسل الشرق الأوسط", host: "نجوم التسعينات", icon: "🎬", color1: "#6a040f", color2: "#370617", playlist: tracksLaughHour, ytUrl: "https://www.youtube.com/results?search_query=مسلسلات+اذاعية+كوميدية+مصرية" },
-                        { startHour: 18, endHour: 6, title: "زيارة لمكتبة فلان وسهرات الليل", host: "نادية صالح", icon: "📚", color1: "#3c096c", color2: "#10002b", playlist: tracksArabianNights, ytUrl: "https://www.youtube.com/results?search_query=زيارة+لمكتبة+فلان" }
+                        { startHour: 6, endHour: 10, icon: "🎲", title: "تسالي وفانتستيكا (النسخة المتجددة)", host: "إيناس جوهر", ytQuery: "تسالي ايناس جوهر اذاعة الشرق الاوسط", embedQuery: "تسالي ايناس جوهر" },
+                        { startHour: 10, endHour: 15, icon: "📞", title: "اليوم المفتوح وعالهوا سوا", host: "أسرة الشرق الأوسط", ytQuery: "اذاعة الشرق الاوسط التسعينات برامج", embedQuery: "اذاعة الشرق الاوسط التسعينات" },
+                        { startHour: 15, endHour: 20, icon: "😂", title: "مسلسل الشرق الأوسط الكوميدي", host: "نجوم الكوميديا في التسعينات", ytQuery: "مسلسلات اذاعة الشرق الاوسط الكوميدية", embedQuery: "مسلسل اذاعة الشرق الاوسط" },
+                        { startHour: 20, endHour: 6, icon: "📚", title: "زيارة لمكتبة فلان وسهرات الليل", host: "نادية صالح", ytQuery: "زيارة لمكتبة فلان نادية صالح", embedQuery: "زيارة لمكتبة فلان نادية صالح" }
                     ]
                 }
             }
@@ -402,73 +430,7 @@
 
         let currentStation = 'general';
         let activeProgramIndex = -1;
-        let currentProgObj = null;
-        let currentTrackIdx = 0;
-        let isBroadcastStarted = false;
-
-        function renderProgramArt(prog, stationName) {
-            const svg = `
-                <svg viewBox="0 0 300 240" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" style="stop-color:${prog.color1};stop-opacity:1" />
-                            <stop offset="100%" style="stop-color:${prog.color2};stop-opacity:1" />
-                        </linearGradient>
-                    </defs>
-                    <rect width="300" height="240" fill="url(#bgGrad)" />
-                    <circle cx="150" cy="82" r="44" fill="rgba(255,255,255,0.12)" stroke="#d4af37" stroke-width="2" />
-                    <text x="150" y="96" font-size="40" text-anchor="middle">${prog.icon}</text>
-                    <text x="150" y="152" font-family="Tahoma, Arial" font-size="16" font-weight="bold" fill="#f5d365" text-anchor="middle">${prog.title}</text>
-                    <text x="150" y="176" font-family="Tahoma, Arial" font-size="12" fill="#f5edd6" text-anchor="middle">${prog.host}</text>
-                </svg>
-            `;
-            document.getElementById('svg-art-container').innerHTML = svg;
-            document.getElementById('prog-station-badge').textContent = stationName;
-        }
-
-        function startRadioBroadcast() {
-            isBroadcastStarted = true;
-            const btn = document.getElementById('main-play-btn');
-            btn.textContent = "🔊 البث الإذاعي نشط الآن";
-            btn.style.background = "linear-gradient(180deg, #1b7a38 0%, #0e4b20 100%)";
-            document.getElementById('broadcast-status').textContent = "البث الإذاعي يعمل الآن";
-
-            const audio = document.getElementById('radio-audio');
-            if (currentProgObj) {
-                playTrackAtIndex(currentTrackIdx);
-            }
-        }
-
-        function playTrackAtIndex(idx) {
-            if (!currentProgObj || !currentProgObj.playlist || currentProgObj.playlist.length === 0) return;
-            currentTrackIdx = idx % currentProgObj.playlist.length;
-            const trackUrl = currentProgObj.playlist[currentTrackIdx];
-            const audio = document.getElementById('radio-audio');
-            audio.src = trackUrl;
-            document.getElementById('audio-status').textContent = `جاري تشغيل الحلقة رقم (${currentTrackIdx + 1}) من أرشيف ${currentProgObj.title}...`;
-            if (isBroadcastStarted) {
-                audio.play().catch(() => {
-                    document.getElementById('audio-status').textContent = "اضغط على زر التشغيل ▶ في شريط الصوت أو انتقل للحلقة التالية.";
-                });
-            }
-        }
-
-        function playNextTrack() {
-            if (!currentProgObj) return;
-            isBroadcastStarted = true;
-            playTrackAtIndex(currentTrackIdx + 1);
-        }
-
-        function handleAudioError() {
-            if (!isBroadcastStarted || !currentProgObj) return;
-            document.getElementById('audio-status').textContent = "جاري التحويل تلقائياً للحلقة المتاحة التالية في الأرشيف...";
-            setTimeout(() => {
-                currentTrackIdx = (currentTrackIdx + 1) % currentProgObj.playlist.length;
-                const audio = document.getElementById('radio-audio');
-                audio.src = currentProgObj.playlist[currentTrackIdx];
-                audio.play().catch(() => {});
-            }, 800);
-        }
+        let embedVisible = false;
 
         function updateClockAndDate() {
             const now = new Date();
@@ -493,6 +455,7 @@
             document.getElementById('btn-general').classList.toggle('active', station === 'general');
             document.getElementById('btn-mideast').classList.toggle('active', station === 'mideast');
             document.getElementById('dial-needle').style.left = radioDatabase[station].dialPos;
+            document.getElementById('prog-station-badge').textContent = radioDatabase[station].name;
             activeProgramIndex = -1;
             updateSchedule();
         }
@@ -527,12 +490,16 @@
         function handleModeChange() {
             const mode = document.getElementById('mode-select').value;
             const progSelect = document.getElementById('program-select');
+            const statusText = document.getElementById('broadcast-status');
+
             if (mode === 'auto') {
                 progSelect.disabled = true;
+                statusText.textContent = "بث تلقائي حسب الساعة وتاريخ اليوم";
                 activeProgramIndex = -1;
                 checkAutoSchedule(new Date());
             } else {
                 progSelect.disabled = false;
+                statusText.textContent = "اختيار يدوي لبرنامج محدد";
                 manualProgramSelect();
             }
         }
@@ -573,23 +540,30 @@
 
         function loadProgram(program, index) {
             activeProgramIndex = index;
-            currentProgObj = program;
             const today = new Date();
-            const dayOfMonth = today.getDate(); // 1 to 31
-            currentTrackIdx = (dayOfMonth - 1) % program.playlist.length;
+            const dayOfMonth = today.getDate();
 
+            document.getElementById('prog-icon').textContent = program.icon;
+            document.getElementById('visual-prog-name').textContent = program.title;
             document.getElementById('prog-title').textContent = program.title;
             document.getElementById('prog-host').textContent = `تقديم: ${program.host}`;
-            renderProgramArt(program, radioDatabase[currentStation].name);
 
             document.getElementById('episode-display').innerHTML = `
-                <strong>📅 تاريخ اليوم:</strong> ${dayOfMonth} بالشهر &nbsp;|&nbsp; 
-                <strong>🎙️ الحلقة المبرمجة:</strong> حلقة رقم (${dayOfMonth}) من أصل 31 حلقة<br>
+                <strong>📅 تاريخ اليوم:</strong> ${dayOfMonth} في الشهر &nbsp;|&nbsp; 
+                <strong>🎙️ الحلقة المحددة:</strong> حلقة رقم (${dayOfMonth}) من أصل 31<br>
                 <strong>⏰ موعد البث:</strong> من ${formatHour12(program.startHour)} إلى ${formatHour12(program.endHour)}
             `;
 
-            document.getElementById('yt-direct-link').href = program.ytUrl;
-            playTrackAtIndex(currentTrackIdx);
+            const queryWithDay = encodeURIComponent(`${program.ytQuery} ${dayOfMonth}`);
+            document.getElementById('yt-direct-btn').href = `https://www.youtube.com/results?search_query=${queryWithDay}`;
+
+            const embedSearch = encodeURIComponent(program.embedQuery);
+            document.getElementById('yt-iframe').src = `https://www.youtube.com/embed?listType=search&list=${embedSearch}`;
+        }
+
+        function toggleEmbed() {
+            embedVisible = !embedVisible;
+            document.getElementById('embed-box').classList.toggle('open', embedVisible);
         }
 
         window.onload = function() {
